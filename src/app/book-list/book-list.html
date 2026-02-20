@@ -1,0 +1,30 @@
+<div class="container">
+  <h2>Youcode library</h2>
+
+  <input 
+    type="text" 
+    [ngModel]="searchText()" 
+    (ngModelChange)="searchText.set($event)" 
+    placeholder="Search by title..." />
+
+  <p>Characters typed: {{ searchLength() }}</p>
+
+  <button [disabled]="!searchText()">Search</button>
+
+  <hr />
+
+  <ul>
+    @for (book of books(); track book.id) {
+      <li>
+        {{ book.title }} - 
+        <strong>{{ book.available ? 'Available' : 'Borrowed' }}</strong>
+        
+        <button (click)="toggleAvailability(book.id)">
+          Toggle Status
+        </button>
+      </li>
+    }
+  </ul>
+
+  <h3>Total Available Books: {{ totalAvailable() }}</h3>
+</div>
