@@ -1,30 +1,34 @@
 <div class="container">
-  <h2>Youcode library</h2>
+  <h2>Book Manager</h2>
+
+  @if (errorMessage()) {
+    <div class="error">{{ errorMessage() }}</div>
+  }
 
   <input 
     type="text" 
     [ngModel]="searchText()" 
     (ngModelChange)="searchText.set($event)" 
-    placeholder="Search by title..." />
+    placeholder="Search title..." />
+  
+  <button [disabled]="!searchText()" (click)="performSearch()">Search</button>
 
-  <p>Characters typed: {{ searchLength() }}</p>
+  <p>Characters typed: {{ searchText().length }}</p>
 
-  <button [disabled]="!searchText()">Search</button>
+  @if (books().length === 0 && !errorMessage()) {
+    <div class="loader">Loading books...</div>
+  } @else {
+    <ul>
+      @for (book of filteredBooks(); track book.id) {
+        <li>
+          {{ book.title }} - <strong>{{ book.available ? 'Available' : 'Borrowed' }}</strong>
+          <button (click)="toggleAvailability(book.id)">Toggle</button>
+        </li>
+      } @empty {
+        <li>No books found.</li>
+      }
+    </ul>
+  }
 
-  <hr />
-
-  <ul>
-    @for (book of books(); track book.id) {
-      <li>
-        {{ book.title }} - 
-        <strong>{{ book.available ? 'Available' : 'Borrowed' }}</strong>
-        
-        <button (click)="toggleAvailability(book.id)">
-          Toggle Status
-        </button>
-      </li>
-    }
-  </ul>
-
-  <h3>Total Available Books: {{ totalAvailable() }}</h3>
+  <h3>Available: {{ totalAvailable() }} / {{ filteredBooks().length }}</h3>
 </div>
